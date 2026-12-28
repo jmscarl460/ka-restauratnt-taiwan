@@ -707,3 +707,13 @@ html, body {
     gap: 0;
   }
 }
+
+/* Opening Hours */
+.contact-hours {
+  margin: 1.1rem 0;
+  line-height: 1.7;
+  font-size: 0.94rem;
+}
+.contact-hours p {
+  margin: 0.15rem 0;
+}
