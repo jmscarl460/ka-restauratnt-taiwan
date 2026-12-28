@@ -42,6 +42,9 @@ const translations = {
     loc_addr: "安平區慶平路206號，台南市 70845，台灣",
     loc_ig_label: "Instagram",
     loc_dir: "Google 地圖導航",
+    nav_cta: "立即訂位",
+    res_allergy: "如有食物過敏或特殊飲食需求，請於 Inline 訂位時提前備註，以便團隊為您安排。",
+    rev_more: "查看所有 Google 評論",
     footer_note: "台南安平 · 當代台灣料理"
   },
   en: {
@@ -87,6 +90,9 @@ const translations = {
     loc_addr: "No. 206, Qingping Rd., Anping Dist., Tainan City 70845, Taiwan",
     loc_ig_label: "Instagram",
     loc_dir: "Get Directions",
+    nav_cta: "Reserve",
+    res_allergy: "Please note any food allergies or dietary restrictions when booking on Inline so our team can prepare accordingly.",
+    rev_more: "View all reviews on Google",
     footer_note: "Anping, Tainan · Contemporary Taiwanese Cuisine"
   }
 };

@@ -12,6 +12,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <meta property="og:image" content="images/gallery1.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "家KA Restaurant",
+    "servesCuisine": "Contemporary Taiwanese",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 206, Qingping Rd., Anping Dist.",
+      "addressLocality": "Tainan City",
+      "postalCode": "70845",
+      "addressCountry": "TW"
+    },
+    "sameAs": [
+      "https://www.instagram.com/restaurant_ka_tainan/"
+    ],
+    "acceptsReservations": "https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "44"
+    }
+  }
+  </script>
 </head>
 <body>
   <header>
@@ -25,6 +50,7 @@
         <li><a href="#gallery" data-i18n="nav_gallery">餐廳環境</a></li>
         <li><a href="#reservations" data-i18n="nav_reserve">線上訂位</a></li>
         <li><a href="#contact" data-i18n="nav_contact">聯絡我們</a></li>
+        <li><a class="btn nav-cta" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">立即訂位</a></li>
         <li><button id="lang-toggle" class="lang-btn" type="button">EN</button></li>
       </ul>
     </div>
@@ -268,9 +294,9 @@
         <span class="section-label" data-i18n="gal_label">GALLERY</span>
         <h2 class="section-title" data-i18n="gal_title">餐廳環境與料理</h2>
         <div class="gallery-grid">
-          <img src="images/gallery1.png" alt="家KA Restaurant Gallery 1" loading="lazy" />
-          <img src="images/gallery2.png" alt="家KA Restaurant Gallery 2" loading="lazy" />
-          <img src="images/gallery3.png" alt="家KA Restaurant Gallery 3" loading="lazy" />
+          <img class="lightbox-trigger" tabindex="0" role="button" src="images/gallery1.png" alt="家KA Restaurant Gallery 1" loading="lazy" />
+          <img class="lightbox-trigger" tabindex="0" role="button" src="images/gallery2.png" alt="家KA Restaurant Gallery 2" loading="lazy" />
+          <img class="lightbox-trigger" tabindex="0" role="button" src="images/gallery3.png" alt="家KA Restaurant Gallery 3" loading="lazy" />
         </div>
       </div>
     </section>
@@ -317,6 +343,9 @@
             <div class="review-author">Ming CHEN</div>
           </article>
         </div>
+        <div class="reviews-more">
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%B6KA+%E5%AE%89%E5%B9%B3%E5%8D%80%E6%85%B6%E5%B9%B3%E8%B7%AF206%E8%99%9F" target="_blank" rel="noopener noreferrer" data-i18n="rev_more">查看所有 Google 評論</a>
+        </div>
       </div>
     </section>
 
@@ -327,6 +356,7 @@
         <span class="section-label" data-i18n="res_label">RESERVATIONS</span>
         <h2 class="section-title" data-i18n="res_title">線上訂位</h2>
         <p class="muted" data-i18n="res_desc">誠摯邀請您透過官方 Inline 系統預約用餐席次。實際開放時段與訂位規則以 Inline 頁面顯示為準。</p>
+        <p class="muted allergy-note" data-i18n="res_allergy">如有食物過敏或特殊飲食需求，請於 Inline 訂位時提前備註，以便團隊為您安排。</p>
         <div class="reserve-actions">
           <a class="btn" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="res_btn">前往 Inline 線上訂位</a>
         </div>
@@ -366,6 +396,18 @@
       <p style="opacity:.65; margin-top:1rem;">© 家KA Restaurant</p>
     </div>
   </footer>
+
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery Preview">
+    <button id="lb-close" class="lb-btn lb-close" aria-label="Close">×</button>
+    <button id="lb-prev" class="lb-btn lb-prev" aria-label="Previous">‹</button>
+    <img id="lb-img" src="" alt="" />
+    <button id="lb-next" class="lb-btn lb-next" aria-label="Next">›</button>
+  </div>
+
+  <!-- Floating Mobile Reserve Button -->
+  <a class="btn mobile-float-cta" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">立即訂位</a>
 
   <script src="js/language.js"></script>
   <script src="js/main.js"></script>

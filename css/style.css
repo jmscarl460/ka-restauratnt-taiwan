@@ -195,3 +195,86 @@ footer { background: var(--text-charcoal); color: var(--bg-beige); padding: 3rem
   border-top: 1px solid var(--border);
   padding-top: 0.8rem;
 }
+
+/* Header Reservation CTA */
+.nav-cta {
+  padding: 0.45rem 1.15rem !important;
+  font-size: 0.82rem !important;
+  color: var(--bg-cream) !important;
+}
+.nav-cta:hover {
+  color: var(--bg-cream) !important;
+  background: var(--accent-dark);
+}
+
+/* Dietary Notice & Reviews Link */
+.allergy-note {
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+}
+.reviews-more {
+  text-align: center;
+  margin-top: 2.25rem;
+}
+
+/* Gallery Lightbox */
+.lightbox-trigger { cursor: zoom-in; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(28, 25, 22, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  object-fit: contain;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.lb-btn {
+  position: absolute;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2.4rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.lb-btn:hover { opacity: 1; }
+.lb-close { top: 1.2rem; right: 1.5rem; font-size: 2.6rem; }
+.lb-prev { left: 1.2rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1.2rem; top: 50%; transform: translateY(-50%); }
+
+/* Floating Mobile Booking Button */
+.mobile-float-cta {
+  display: none;
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 999;
+  padding: 0.7rem 1.35rem;
+  box-shadow: 0 6px 20px rgba(44, 42, 39, 0.25);
+}
+@media (max-width: 900px) {
+  .mobile-float-cta { display: inline-block; }
+  .nav-cta { width: 80%; text-align: center; }
+}
+
+/* Subtle Scroll Fade-in */
+.fade-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
