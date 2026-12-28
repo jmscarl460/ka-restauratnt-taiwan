@@ -1,38 +1,58 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
+  var i, j;
+
   // Mobile nav toggle
-  const navToggle = document.getElementById("nav-toggle");
-  const navLinks = document.getElementById("nav-links");
+  var navToggle = document.getElementById("nav-toggle");
+  var navLinks = document.getElementById("nav-links");
   if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    navToggle.addEventListener("click", function () {
+      if (navLinks.classList.contains("open")) {
+        navLinks.classList.remove("open");
+      } else {
+        navLinks.classList.add("open");
+      }
     });
+    var links = navLinks.querySelectorAll("a");
+    for (i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function () {
+        navLinks.classList.remove("open");
+      });
+    }
   }
 
   // Menu tab panel switcher
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const panels = document.querySelectorAll(".menu-panel");
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const target = btn.getAttribute("data-filter");
-      panels.forEach((panel) => {
-        panel.classList.toggle("hidden", panel.getAttribute("data-panel") !== target);
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".menu-panel");
+  for (i = 0; i < tabBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        for (j = 0; j < tabBtns.length; j++) {
+          tabBtns[j].classList.remove("active");
+        }
+        btn.classList.add("active");
+        var target = btn.getAttribute("data-filter");
+        for (j = 0; j < panels.length; j++) {
+          if (panels[j].getAttribute("data-panel") === target) {
+            panels[j].classList.remove("hidden");
+          } else {
+            panels[j].classList.add("hidden");
+          }
+        }
       });
-    });
-  });
+    })(tabBtns[i]);
+  }
 
   // Gallery Lightbox
-  const triggers = Array.from(document.querySelectorAll(".lightbox-trigger"));
-  const lightbox = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
-  const lbClose = document.getElementById("lb-close");
-  const lbPrev = document.getElementById("lb-prev");
-  const lbNext = document.getElementById("lb-next");
-  let currentIdx = 0;
+  var triggers = document.querySelectorAll(".lightbox-trigger");
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  var lbClose = document.getElementById("lb-close");
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
+  var currentIdx = 0;
 
   function openLightbox(idx) {
+    if (!triggers.length || !lightbox || !lbImg) return;
     currentIdx = (idx + triggers.length) % triggers.length;
     lbImg.src = triggers[currentIdx].src;
     lbImg.alt = triggers[currentIdx].alt || "";
@@ -41,49 +61,60 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeLightbox() {
+    if (!lightbox) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
   }
 
   if (lightbox && triggers.length > 0) {
-    triggers.forEach((img, idx) => {
-      img.addEventListener("click", () => openLightbox(idx));
-      img.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+    for (i = 0; i < triggers.length; i++) {
+      (function (img, idx) {
+        img.addEventListener("click", function () {
           openLightbox(idx);
-        }
-      });
-    });
-    lbClose.addEventListener("click", closeLightbox);
-    lbPrev.addEventListener("click", () => openLightbox(currentIdx - 1));
-    lbNext.addEventListener("click", () => openLightbox(currentIdx + 1));
-    lightbox.addEventListener("click", (e) => {
+        });
+        img.addEventListener("keydown", function (e) {
+          var key = e.key || e.keyCode;
+          if (key === "Enter" || key === " " || key === 13 || key === 32) {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      })(triggers[i], i);
+    }
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbPrev) lbPrev.addEventListener("click", function () { openLightbox(currentIdx - 1); });
+    if (lbNext) lbNext.addEventListener("click", function () { openLightbox(currentIdx + 1); });
+    lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox) closeLightbox();
     });
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", function (e) {
       if (!lightbox.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
-      if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+      var key = e.key || e.keyCode;
+      if (key === "Escape" || key === "Esc" || key === 27) closeLightbox();
+      if (key === "ArrowLeft" || key === "Left" || key === 37) openLightbox(currentIdx - 1);
+      if (key === "ArrowRight" || key === "Right" || key === 39) openLightbox(currentIdx + 1);
     });
   }
 
-  // Subtle fade-in on scroll
-  const sections = document.querySelectorAll(".section");
+  // Subtle fade-in on scroll (only if IntersectionObserver is supported)
+  var sections = document.querySelectorAll(".section");
   if ("IntersectionObserver" in window) {
-    sections.forEach((sec) => sec.classList.add("fade-section"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+    for (i = 0; i < sections.length; i++) {
+      sections[i].classList.add("fade-section");
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting) {
+            entries[k].target.classList.add("visible");
+            observer.unobserve(entries[k].target);
           }
-        });
+        }
       },
       { threshold: 0.1 }
     );
-    sections.forEach((sec) => observer.observe(sec));
+    for (i = 0; i < sections.length; i++) {
+      observer.observe(sections[i]);
+    }
   }
 });

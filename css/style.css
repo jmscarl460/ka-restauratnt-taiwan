@@ -278,3 +278,78 @@ footer { background: var(--text-charcoal); color: var(--bg-beige); padding: 3rem
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Legacy Browser Fallbacks (IE11 / older Safari) */
+body {
+  background-color: #F9F7F2;
+  color: #2C2A27;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+}
+h1, h2, h3, .wordmark, .footer-wordmark {
+  font-family: "Noto Serif TC", "Playfair Display", Georgia, "Times New Roman", serif;
+}
+header {
+  background: rgba(249, 247, 242, 0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.section-alt {
+  background-color: #EFECE6;
+}
+.section-label {
+  color: #8B7355;
+}
+.section-title {
+  font-size: 2rem;
+}
+.hero h1 {
+  font-size: 2.6rem;
+}
+.btn {
+  background-color: #2C2A27;
+  border-color: #2C2A27;
+  color: #F9F7F2;
+}
+.btn-outline {
+  background-color: transparent;
+  color: #2C2A27;
+}
+.hero .btn {
+  background-color: #FFFFFF;
+  color: #2C2A27;
+  border-color: #FFFFFF;
+}
+.lightbox {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.reviews-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -0.85rem;
+}
+.review-card {
+  background-color: #F9F7F2;
+  border-color: #DED8CE;
+  -webkit-flex: 1 1 280px;
+  flex: 1 1 280px;
+  margin: 0.85rem;
+}
+.menu-pairing {
+  background-color: #F9F7F2;
+  border-color: #DED8CE;
+}
+footer {
+  background-color: #2C2A27;
+  color: #EFECE6;
+}
+.nav-links li {
+  margin-left: 1rem;
+}
+.nav-links li:first-child {
+  margin-left: 0;
+}

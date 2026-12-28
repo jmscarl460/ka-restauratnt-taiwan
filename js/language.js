@@ -1,4 +1,4 @@
-const translations = {
+var translations = {
   "zh-Hant": {
     nav_home: "首頁",
     nav_philosophy: "品牌理念",
@@ -6,6 +6,7 @@ const translations = {
     nav_gallery: "餐廳環境",
     nav_reserve: "線上訂位",
     nav_contact: "聯絡我們",
+    nav_cta: "立即訂位",
     hero_sub: "台南安平 · 當代台灣料理",
     hero_title: "家的溫暖，餐桌上的美好日常。",
     hero_desc: "家的溫暖、日常的美味、細膩的款待。",
@@ -32,9 +33,11 @@ const translations = {
     rev4_text: "「將辦桌料理提升到全新的層次，每道菜的風味都很和諧，結合傳統與創新，越吃越驚豔。」",
     rev5_text: "「非常特別的餐廳，巧妙地將台南在地風味融入料理中。不只是美味，更能感受到食物背後的溫度。」",
     rev6_text: "「服務人員非常親切，注意到我穿上外套後貼心地遞上毛毯，後來也主動提供溫水，讓人感到格外溫暖。」",
+    rev_more: "查看所有 Google 評論",
     res_label: "RESERVATIONS",
     res_title: "線上訂位",
     res_desc: "誠摯邀請您透過官方 Inline 系統預約用餐席次。實際開放時段與訂位規則以 Inline 頁面顯示為準。",
+    res_allergy: "如有食物過敏或特殊飲食需求，請於 Inline 訂位時提前備註，以便團隊為您安排。",
     res_btn: "前往 Inline 線上訂位",
     loc_label: "LOCATION & CONTACT",
     loc_title: "餐廳位置與聯絡我們",
@@ -42,9 +45,6 @@ const translations = {
     loc_addr: "安平區慶平路206號，台南市 70845，台灣",
     loc_ig_label: "Instagram",
     loc_dir: "Google 地圖導航",
-    nav_cta: "立即訂位",
-    res_allergy: "如有食物過敏或特殊飲食需求，請於 Inline 訂位時提前備註，以便團隊為您安排。",
-    rev_more: "查看所有 Google 評論",
     footer_note: "台南安平 · 當代台灣料理"
   },
   en: {
@@ -54,6 +54,7 @@ const translations = {
     nav_gallery: "Gallery",
     nav_reserve: "Reservations",
     nav_contact: "Contact",
+    nav_cta: "Reserve",
     hero_sub: "ANPING, TAINAN · CONTEMPORARY TAIWANESE",
     hero_title: "The warmth of home, shared through everyday dining.",
     hero_desc: "The warmth of home, everyday deliciousness, and thoughtful hospitality.",
@@ -80,9 +81,11 @@ const translations = {
     rev4_text: "\"This elevates banquet cuisine to a whole new level, with each dish offering a harmonious blend of flavors, combining tradition with innovation, making it increasingly amazing with every bite.\"",
     rev5_text: "\"This is a very special restaurant that cleverly incorporates local Tainan flavors into its dishes. It's not just about the delicious taste; you can feel the warmth behind the food.\"",
     rev6_text: "\"The waitresses and waiters were incredibly friendly. They noticed I was putting on a jacket and thoughtfully brought me a blanket. Later, they even offered me warm water.\"",
+    rev_more: "View all reviews on Google",
     res_label: "RESERVATIONS",
     res_title: "Reservations",
     res_desc: "Reserve your table through our official Inline booking platform. Availability and dining policies are shown directly on Inline.",
+    res_allergy: "Please note any food allergies or dietary restrictions when booking on Inline so our team can prepare accordingly.",
     res_btn: "Book via Inline",
     loc_label: "LOCATION & CONTACT",
     loc_title: "Location & Contact",
@@ -90,32 +93,50 @@ const translations = {
     loc_addr: "No. 206, Qingping Rd., Anping Dist., Tainan City 70845, Taiwan",
     loc_ig_label: "Instagram",
     loc_dir: "Get Directions",
-    nav_cta: "Reserve",
-    res_allergy: "Please note any food allergies or dietary restrictions when booking on Inline so our team can prepare accordingly.",
-    rev_more: "View all reviews on Google",
     footer_note: "Anping, Tainan · Contemporary Taiwanese Cuisine"
   }
 };
 
-function setLanguage(lang) {
-  const dict = translations[lang] || translations["zh-Hant"];
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-  const toggleBtn = document.getElementById("lang-toggle");
-  if (toggleBtn) toggleBtn.textContent = lang === "zh-Hant" ? "EN" : "繁體中文";
-  localStorage.setItem("ka_lang", lang);
+function getSavedLang() {
+  try {
+    return window.localStorage.getItem("ka_lang") || "zh-Hant";
+  } catch (e) {
+    return "zh-Hant";
+  }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const saved = localStorage.getItem("ka_lang") || "zh-Hant";
-  setLanguage(saved);
-  const toggleBtn = document.getElementById("lang-toggle");
+function saveLang(lang) {
+  try {
+    window.localStorage.setItem("ka_lang", lang);
+  } catch (e) {
+    // Ignore storage errors in private/restricted browsers
+  }
+}
+
+function setLanguage(lang) {
+  var dict = translations[lang] || translations["zh-Hant"];
+  document.documentElement.lang = lang;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute("data-i18n");
+    if (dict[key]) {
+      nodes[i].textContent = dict[key];
+    }
+  }
+  var toggleBtn = document.getElementById("lang-toggle");
   if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      const next = document.documentElement.lang === "zh-Hant" ? "en" : "zh-Hant";
+    toggleBtn.textContent = lang === "zh-Hant" ? "EN" : "繁體中文";
+  }
+  saveLang(lang);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  var saved = getSavedLang();
+  setLanguage(saved);
+  var toggleBtn = document.getElementById("lang-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      var next = document.documentElement.lang === "zh-Hant" ? "en" : "zh-Hant";
       setLanguage(next);
     });
   }
