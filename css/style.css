@@ -155,3 +155,43 @@ footer { background: var(--text-charcoal); color: var(--bg-beige); padding: 3rem
   font-family: var(--font-serif);
   letter-spacing: 0.06em;
 }
+
+/* Guest Reviews */
+.reviews-summary {
+  color: var(--accent-dark);
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+  margin-top: -0.8rem;
+  margin-bottom: 2.5rem;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+.review-card {
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+.review-stars {
+  color: var(--accent-brown);
+  letter-spacing: 0.14em;
+  font-size: 0.9rem;
+}
+.review-text {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--text-charcoal);
+}
+.review-author {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+}
