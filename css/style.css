@@ -489,36 +489,47 @@ html, body {
   }
 }
 
-/* Order Form & Cart */
+
+/* Order Form & Cart (Editorial Restyle) */
 .order-layout {
   display: -webkit-flex;
   display: flex;
   -webkit-flex-wrap: wrap;
   flex-wrap: wrap;
-  gap: 2.5rem;
+  gap: 2.75rem;
+  -webkit-align-items: flex-start;
   align-items: flex-start;
 }
 .order-catalog {
-  -webkit-flex: 1 1 52%;
-  flex: 1 1 52%;
+  -webkit-flex: 1 1 50%;
+  flex: 1 1 50%;
   min-width: 280px;
 }
 .order-summary-card {
-  -webkit-flex: 1 1 38%;
-  flex: 1 1 38%;
+  -webkit-flex: 1 1 40%;
+  flex: 1 1 40%;
   min-width: 280px;
-  background-color: #EFECE6;
-  border: 1px solid #DED8CE;
-  padding: 1.75rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E5DFD5;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(44, 42, 39, 0.05);
+}
+.order-heading {
+  font-family: "Noto Serif TC", "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #2C2A27;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #2C2A27;
 }
 .order-group-label {
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8B7355;
-  margin: 1.5rem 0 0.6rem;
-  border-bottom: 1px solid #DED8CE;
-  padding-bottom: 0.3rem;
+  margin: 1.65rem 0 0.5rem;
 }
 .order-item {
   display: -webkit-flex;
@@ -527,8 +538,8 @@ html, body {
   justify-content: space-between;
   -webkit-align-items: center;
   align-items: center;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid #DED8CE;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #ECE7DE;
   gap: 1rem;
 }
 .order-item-info {
@@ -537,21 +548,24 @@ html, body {
   -webkit-flex-direction: column;
   flex-direction: column;
   font-size: 0.92rem;
+  line-height: 1.5;
 }
 .order-item-price {
-  color: #5C4B37;
+  color: #6B5842;
   font-family: "Noto Serif TC", "Playfair Display", Georgia, serif;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  margin-top: 0.15rem;
 }
 .btn-sm {
-  padding: 0.4rem 0.95rem;
-  font-size: 0.8rem;
+  padding: 0.42rem 1.05rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 .order-cart-list {
-  min-height: 52px;
-  border-bottom: 1px solid #DED8CE;
-  padding-bottom: 1rem;
+  min-height: 48px;
+  border-bottom: 1px solid #ECE7DE;
+  padding-bottom: 0.9rem;
   margin-bottom: 1rem;
 }
 .cart-row {
@@ -562,7 +576,7 @@ html, body {
   -webkit-align-items: center;
   align-items: center;
   font-size: 0.88rem;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   gap: 0.75rem;
 }
 .cart-qty-wrap {
@@ -570,72 +584,110 @@ html, body {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 .qty-btn {
   width: 26px;
   height: 26px;
-  border: 1px solid #8B7355;
+  border: 1px solid #DED8CE;
   background: #F9F7F2;
   color: #2C2A27;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.qty-btn:hover {
+  border-color: #8B7355;
+  background: #EFECE6;
 }
 .order-total-row {
   display: -webkit-flex;
   display: flex;
   -webkit-justify-content: space-between;
   justify-content: space-between;
+  -webkit-align-items: baseline;
+  align-items: baseline;
   font-family: "Noto Serif TC", "Playfair Display", Georgia, serif;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   margin-bottom: 1.5rem;
   color: #2C2A27;
 }
+.form-row {
+  display: -webkit-flex;
+  display: flex;
+  gap: 1rem;
+}
+.form-field {
+  -webkit-flex: 1 1 0;
+  flex: 1 1 0;
+  margin-bottom: 1rem;
+}
 .order-form .form-label {
   display: block;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  margin-top: 0.9rem;
-  margin-bottom: 0.35rem;
-  color: #2C2A27;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+  color: #5C554C;
 }
 .form-input {
   width: 100%;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.85rem;
   border: 1px solid #DED8CE;
   background: #F9F7F2;
   color: #2C2A27;
   font-family: inherit;
   font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.form-input:focus {
+  border-color: #8B7355;
+  background: #FFFFFF;
 }
 .payment-group {
-  border: 1px solid #DED8CE;
-  padding: 0.85rem 1rem;
-  margin-top: 1.1rem;
-  background: #F9F7F2;
+  border: none;
+  padding: 0;
+  margin: 1.15rem 0 0;
+}
+.payment-group legend {
+  margin-bottom: 0.55rem;
 }
 .payment-option {
-  display: block;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
   font-size: 0.88rem;
-  margin: 0.45rem 0;
+  padding: 0.68rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #E5DFD5;
+  background: #F9F7F2;
   cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.payment-option:hover {
+  border-color: #8B7355;
+  background: #EFECE6;
 }
 .payment-option input {
-  margin-right: 0.5rem;
+  margin-right: 0.65rem;
 }
 .order-submit-btn {
   width: 100%;
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
+  padding: 0.85rem 1.5rem;
   text-align: center;
+  letter-spacing: 0.14em;
 }
 .order-result {
-  margin-top: 1rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid #8B7355;
+  margin-top: 1.1rem;
+  padding: 1rem 1.15rem;
+  border-left: 3px solid #8B7355;
   background: #F9F7F2;
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #2C2A27;
 }
 .order-result.hidden { display: none; }
 
@@ -645,5 +697,13 @@ html, body {
     -webkit-flex: 1 1 100%;
     flex: 1 1 100%;
     min-width: 0;
+  }
+  .order-summary-card {
+    padding: 1.4rem;
+  }
+  .form-row {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    gap: 0;
   }
 }

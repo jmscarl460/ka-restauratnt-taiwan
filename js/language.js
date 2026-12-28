@@ -4,6 +4,7 @@ var translations = {
     nav_philosophy: "品牌理念",
     nav_menu: "菜單",
     nav_gallery: "餐廳環境",
+    nav_order: "線上點餐",
     nav_reserve: "線上訂位",
     nav_contact: "聯絡我們",
     nav_cta: "立即訂位",
@@ -34,6 +35,37 @@ var translations = {
     rev5_text: "「非常特別的餐廳，巧妙地將台南在地風味融入料理中。不只是美味，更能感受到食物背後的溫度。」",
     rev6_text: "「服務人員非常親切，注意到我穿上外套後貼心地遞上毛毯，後來也主動提供溫水，讓人感到格外溫暖。」",
     rev_more: "查看所有 Google 評論",
+    ord_label: "ORDER",
+    ord_title: "餐點與飲品預訂",
+    ord_notice: "此表單為預訂清單（靜態網站不直接線上扣款），送出後將顯示訂單摘要，實際付款與取餐方式請與餐廳確認。",
+    ord_select_title: "選擇品項",
+    ord_cat_courses: "套餐搭配（Pairings）",
+    ord_cat_wine: "酒類（Wine & Sparkling）",
+    ord_cat_nonalc: "無酒精飲品（Non-Alcohol）",
+    ord_item_pair_a: "Wine pairing（季節套餐）",
+    ord_item_pair_b: "Wine pairing（主餐二擇一套餐）",
+    ord_item_filet: "美國PRIME菲力升等（主餐二擇一）",
+    ord_item_chard: "Bourgogne Chardonnay 2023（單杯）",
+    ord_item_soave: "Soave Monte di Colognola DOC 2023（整瓶）",
+    ord_item_pinot: "Côte de Nuits-Villages Pinot Noir（整瓶）",
+    ord_item_kyoho: "Alter Ego Kyoho Sparkling 2022（整瓶）",
+    ord_item_teazy: "Teazy 2 Fomo 龍眼桂花氣泡茶",
+    ord_add: "加入",
+    ord_cart_title: "已加入訂單",
+    ord_empty: "尚未加入任何品項。",
+    ord_total: "小計",
+    ord_name_label: "姓名",
+    ord_name_ph: "王小明",
+    ord_phone_label: "聯絡電話",
+    ord_phone_ph: "09xx-xxx-xxx",
+    ord_note_label: "備註（如過敏或取餐時間）",
+    ord_note_ph: "如有過敏或預計用餐時間請填寫",
+    ord_pay_title: "付款方式",
+    ord_pay_cash: "現場現金付款",
+    ord_pay_card: "現場刷卡",
+    ord_pay_linepay: "LINE Pay / 行動支付（待店家確認）",
+    ord_pay_transfer: "銀行轉帳（送出後聯繫店家確認帳號）",
+    ord_submit: "確認訂單摘要",
     res_label: "RESERVATIONS",
     res_title: "線上訂位",
     res_desc: "誠摯邀請您透過官方 Inline 系統預約用餐席次。實際開放時段與訂位規則以 Inline 頁面顯示為準。",
@@ -45,27 +77,6 @@ var translations = {
     loc_addr: "安平區慶平路206號，台南市 70845，台灣",
     loc_ig_label: "Instagram",
     loc_dir: "Google 地圖導航",
-    nav_order: "線上點餐",
-    ord_label: "ORDER",
-    ord_title: "餐點與飲品預訂",
-    ord_notice: "此表單為預訂清單（靜態網站不直接線上扣款），送出後將顯示訂單摘要，實際付款與取餐方式請與餐廳確認。",
-    ord_select_title: "選擇品項",
-    ord_cat_courses: "套餐搭配（Pairings）",
-    ord_cat_wine: "酒類（Wine & Sparkling）",
-    ord_cat_nonalc: "無酒精飲品（Non-Alcohol）",
-    ord_add: "加入",
-    ord_cart_title: "已加入訂單",
-    ord_empty: "尚未加入任何品項。",
-    ord_total: "小計",
-    ord_name_label: "姓名",
-    ord_phone_label: "聯絡電話",
-    ord_note_label: "備註（如過敏或取餐時間）",
-    ord_pay_title: "付款方式",
-    ord_pay_cash: "現場現金付款（Cash at Restaurant）",
-    ord_pay_card: "現場刷卡（Card at Restaurant）",
-    ord_pay_linepay: "LINE Pay / 行動支付（待店家確認）",
-    ord_pay_transfer: "銀行轉帳（送出後聯繫店家確認帳號）",
-    ord_submit: "確認訂單摘要",
     footer_note: "台南安平 · 當代台灣料理"
   },
   en: {
@@ -73,6 +84,7 @@ var translations = {
     nav_philosophy: "Our Philosophy",
     nav_menu: "Menu",
     nav_gallery: "Gallery",
+    nav_order: "Order",
     nav_reserve: "Reservations",
     nav_contact: "Contact",
     nav_cta: "Reserve",
@@ -103,6 +115,37 @@ var translations = {
     rev5_text: "\"This is a very special restaurant that cleverly incorporates local Tainan flavors into its dishes. It's not just about the delicious taste; you can feel the warmth behind the food.\"",
     rev6_text: "\"The waitresses and waiters were incredibly friendly. They noticed I was putting on a jacket and thoughtfully brought me a blanket. Later, they even offered me warm water.\"",
     rev_more: "View all reviews on Google",
+    ord_label: "ORDER",
+    ord_title: "Order & Pre-Order",
+    ord_notice: "This form builds an order summary only (no live online card charges on a static site). Please confirm final payment and availability with the restaurant.",
+    ord_select_title: "What to Order",
+    ord_cat_courses: "Course Pairings & Upgrades",
+    ord_cat_wine: "Wine & Sparkling",
+    ord_cat_nonalc: "Non-Alcohol",
+    ord_item_pair_a: "Wine Pairing (Seasonal Course)",
+    ord_item_pair_b: "Wine Pairing (Main Course Choice)",
+    ord_item_filet: "USDA Prime Filet Mignon Upgrade",
+    ord_item_chard: "Bourgogne Chardonnay 2023 (Glass)",
+    ord_item_soave: "Soave Monte di Colognola DOC 2023 (Bottle)",
+    ord_item_pinot: "Côte de Nuits-Villages Pinot Noir (Bottle)",
+    ord_item_kyoho: "Alter Ego Kyoho Sparkling 2022 (Bottle)",
+    ord_item_teazy: "Teazy 2 Fomo Longan Osmanthus Sparkling Tea",
+    ord_add: "Add",
+    ord_cart_title: "Your Orders",
+    ord_empty: "No items added yet.",
+    ord_total: "Subtotal",
+    ord_name_label: "Name",
+    ord_name_ph: "Your name",
+    ord_phone_label: "Phone",
+    ord_phone_ph: "09xx-xxx-xxx",
+    ord_note_label: "Notes (allergies, pickup/dining time)",
+    ord_note_ph: "Allergies or preferred time",
+    ord_pay_title: "Payment Method",
+    ord_pay_cash: "Cash at Restaurant",
+    ord_pay_card: "Card at Restaurant",
+    ord_pay_linepay: "LINE Pay / Mobile Pay (pending confirmation)",
+    ord_pay_transfer: "Bank Transfer (confirm account with restaurant)",
+    ord_submit: "Confirm Order Summary",
     res_label: "RESERVATIONS",
     res_title: "Reservations",
     res_desc: "Reserve your table through our official Inline booking platform. Availability and dining policies are shown directly on Inline.",
@@ -114,27 +157,6 @@ var translations = {
     loc_addr: "No. 206, Qingping Rd., Anping Dist., Tainan City 70845, Taiwan",
     loc_ig_label: "Instagram",
     loc_dir: "Get Directions",
-    nav_order: "Order",
-    ord_label: "ORDER",
-    ord_title: "Order & Pre-Order",
-    ord_notice: "This form builds an order summary only (no live online card charges on a static site). Please confirm final payment and availability with the restaurant.",
-    ord_select_title: "What to Order",
-    ord_cat_courses: "Course Pairings & Upgrades",
-    ord_cat_wine: "Wine & Sparkling",
-    ord_cat_nonalc: "Non-Alcohol",
-    ord_add: "Add",
-    ord_cart_title: "Your Orders",
-    ord_empty: "No items added yet.",
-    ord_total: "Subtotal",
-    ord_name_label: "Name",
-    ord_phone_label: "Phone",
-    ord_note_label: "Notes (allergies, pickup/dining time)",
-    ord_pay_title: "Payment Method",
-    ord_pay_cash: "Cash at Restaurant",
-    ord_pay_card: "Card at Restaurant",
-    ord_pay_linepay: "LINE Pay / Mobile Pay (pending confirmation)",
-    ord_pay_transfer: "Bank Transfer (confirm account with restaurant)",
-    ord_submit: "Confirm Order Summary",
     footer_note: "Anping, Tainan · Contemporary Taiwanese Cuisine"
   }
 };
@@ -150,14 +172,13 @@ function getSavedLang() {
 function saveLang(lang) {
   try {
     window.localStorage.setItem("ka_lang", lang);
-  } catch (e) {
-    // Ignore storage errors in private/restricted browsers
-  }
+  } catch (e) {}
 }
 
 function setLanguage(lang) {
   var dict = translations[lang] || translations["zh-Hant"];
   document.documentElement.lang = lang;
+
   var nodes = document.querySelectorAll("[data-i18n]");
   for (var i = 0; i < nodes.length; i++) {
     var key = nodes[i].getAttribute("data-i18n");
@@ -165,16 +186,29 @@ function setLanguage(lang) {
       nodes[i].textContent = dict[key];
     }
   }
+
+  var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
+  for (var j = 0; j < phNodes.length; j++) {
+    var phKey = phNodes[j].getAttribute("data-i18n-placeholder");
+    if (dict[phKey]) {
+      phNodes[j].setAttribute("placeholder", dict[phKey]);
+    }
+  }
+
   var toggleBtn = document.getElementById("lang-toggle");
   if (toggleBtn) {
     toggleBtn.textContent = lang === "zh-Hant" ? "EN" : "繁體中文";
   }
+
+  if (typeof window.refreshOrderCart === "function") {
+    window.refreshOrderCart();
+  }
+
   saveLang(lang);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  var saved = getSavedLang();
-  setLanguage(saved);
+  setLanguage(getSavedLang());
   var toggleBtn = document.getElementById("lang-toggle");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {

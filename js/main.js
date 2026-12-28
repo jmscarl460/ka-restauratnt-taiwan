@@ -119,7 +119,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// Order Cart & Payment Form (ES5 Compatible)
+
+// Order Cart & Payment Form (ES5 Compatible + Live Bilingual Names)
 document.addEventListener("DOMContentLoaded", function () {
   var cart = {};
   var cartList = document.getElementById("order-cart-list");
@@ -134,6 +135,10 @@ document.addEventListener("DOMContentLoaded", function () {
     return "NT$ " + String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
+  function getItemName(entry, lang) {
+    return lang === "en" ? entry.nameEn : entry.nameZh;
+  }
+
   function renderCart() {
     var keys = Object.keys(cart);
     var lang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
@@ -142,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var empty = document.createElement("p");
       empty.className = "muted";
       empty.id = "order-empty-msg";
+      empty.setAttribute("data-i18n", "ord_empty");
       empty.textContent = lang === "en" ? "No items added yet." : "尚未加入任何品項。";
       cartList.appendChild(empty);
       totalEl.textContent = "NT$ 0";
@@ -158,7 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
         row.className = "cart-row";
 
         var nameSpan = document.createElement("span");
-        nameSpan.textContent = entry.name + " (" + formatNT(entry.price * entry.qty) + ")";
+        nameSpan.textContent = getItemName(entry, lang) + " (" + formatNT(entry.price * entry.qty) + ")";
 
         var qtyWrap = document.createElement("div");
         qtyWrap.className = "cart-qty-wrap";
@@ -196,15 +202,18 @@ document.addEventListener("DOMContentLoaded", function () {
     totalEl.textContent = formatNT(total);
   }
 
+  window.refreshOrderCart = renderCart;
+
   for (var i = 0; i < addBtns.length; i++) {
     (function (btn) {
       btn.addEventListener("click", function () {
         var itemEl = btn.parentNode;
         var id = itemEl.getAttribute("data-id");
-        var name = itemEl.getAttribute("data-name");
+        var nameZh = itemEl.getAttribute("data-name-zh") || itemEl.getAttribute("data-name") || id;
+        var nameEn = itemEl.getAttribute("data-name-en") || nameZh;
         var price = parseInt(itemEl.getAttribute("data-price"), 10) || 0;
         if (!cart[id]) {
-          cart[id] = { name: name, price: price, qty: 1 };
+          cart[id] = { nameZh: nameZh, nameEn: nameEn, price: price, qty: 1 };
         } else {
           cart[id].qty += 1;
         }
@@ -257,7 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
     for (var k = 0; k < keys.length; k++) {
       var it = cart[keys[k]];
       total += it.price * it.qty;
-      lines.push(it.name + " × " + it.qty);
+      lines.push(getItemName(it, lang) + " × " + it.qty);
     }
 
     resultEl.textContent = (lang === "en"
