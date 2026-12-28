@@ -120,8 +120,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// Order Cart & Payment Form (ES5 Compatible + Live Bilingual Names)
+
+// Order Cart & Payment Form -> Pre-filled WhatsApp Send (ES5 Compatible)
 document.addEventListener("DOMContentLoaded", function () {
+  // Replace with the restaurant's WhatsApp number (digits only, include country code, no +)
+  var WHATSAPP_NUMBER = "886XXXXXXXXX";
+
   var cart = {};
   var cartList = document.getElementById("order-cart-list");
   var totalEl = document.getElementById("order-total");
@@ -237,6 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var nameInput = document.getElementById("order-name").value;
     var phoneInput = document.getElementById("order-phone").value;
+    var noteInput = document.getElementById("order-note").value || "";
     var payRadios = form.elements.paymentMethod;
     var selectedPay = "cash";
     for (var j = 0; j < payRadios.length; j++) {
@@ -265,18 +270,57 @@ document.addEventListener("DOMContentLoaded", function () {
     var total = 0;
     for (var k = 0; k < keys.length; k++) {
       var it = cart[keys[k]];
-      total += it.price * it.qty;
-      lines.push(getItemName(it, lang) + " × " + it.qty);
+      var lineTotal = it.price * it.qty;
+      total += lineTotal;
+      lines.push("- " + getItemName(it, lang) + " x " + it.qty + " (" + formatNT(lineTotal) + ")");
     }
 
-    resultEl.textContent = (lang === "en"
-      ? "Order summary ready for " + nameInput + " (" + phoneInput + "): "
-      : "已建立 " + nameInput + "（" + phoneInput + "）的預訂摘要：")
-      + lines.join(", ")
-      + " | " + formatNT(total)
-      + " | " + (payLabels[lang][selectedPay] || selectedPay)
-      + (lang === "en"
-        ? ". Please confirm with the restaurant via Instagram (@restaurant_ka_tainan) or during your visit."
-        : "。請透過 Instagram（@restaurant_ka_tainan）或現場向店家確認。");
+    var payText = payLabels[lang][selectedPay] || selectedPay;
+    var msgLines = lang === "en"
+      ? [
+          "Hello 家KA Restaurant, I would like to place an order:",
+          "",
+          lines.join("\n"),
+          "",
+          "Subtotal: " + formatNT(total),
+          "Payment: " + payText,
+          "Name: " + nameInput,
+          "Phone: " + phoneInput,
+          noteInput ? ("Notes: " + noteInput) : ""
+        ]
+      : [
+          "您好，我想向 家KA Restaurant 預訂以下品項：",
+          "",
+          lines.join("\n"),
+          "",
+          "小計：" + formatNT(total),
+          "付款方式：" + payText,
+          "姓名：" + nameInput,
+          "聯絡電話：" + phoneInput,
+          noteInput ? ("備註：" + noteInput) : ""
+        ];
+
+    var message = msgLines.filter(Boolean).join("\n");
+    var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+    // Show confirmation + fallback link in case pop-up blocker prevents auto-open
+    resultEl.innerHTML = "";
+    var infoText = document.createElement("p");
+    infoText.textContent = lang === "en"
+      ? "Opening WhatsApp with your order summary. If it didn't open automatically, click below:"
+      : "正在開啟 WhatsApp 並帶入您的訂單摘要。若未自動開啟，請點擊下方按鈕：";
+
+    var waLink = document.createElement("a");
+    waLink.href = waUrl;
+    waLink.target = "_blank";
+    waLink.rel = "noopener noreferrer";
+    waLink.className = "btn btn-sm";
+    waLink.style.marginTop = "0.75rem";
+    waLink.textContent = lang === "en" ? "Send Order via WhatsApp" : "開啟 WhatsApp 送出訂單";
+
+    resultEl.appendChild(infoText);
+    resultEl.appendChild(waLink);
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 });
