@@ -49,6 +49,7 @@
         <li><a href="#philosophy" data-i18n="nav_philosophy">品牌理念</a></li>
         <li><a href="#menu" data-i18n="nav_menu">菜單</a></li>
         <li><a href="#gallery" data-i18n="nav_gallery">餐廳環境</a></li>
+        <li><a href="#order" data-i18n="nav_order">線上點餐</a></li>
         <li><a href="#reservations" data-i18n="nav_reserve">線上訂位</a></li>
         <li><a href="#contact" data-i18n="nav_contact">聯絡我們</a></li>
         <li><a class="btn nav-cta" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">立即訂位</a></li>
@@ -349,6 +350,147 @@
         </div>
       </div>
     </section>
+    <section id="order" class="section">
+      <div class="container">
+        <span class="section-label" data-i18n="ord_label">ORDER</span>
+        <h2 class="section-title" data-i18n="ord_title">餐點與飲品預訂</h2>
+        <div class="menu-notice" data-i18n="ord_notice">
+          此表單為預訂清單（靜態網站不直接線上扣款），送出後將顯示訂單摘要，實際付款與取餐方式請與餐廳確認。
+        </div>
+
+        <div class="order-layout">
+          <!-- Left: What to Order -->
+          <div class="order-catalog">
+            <h3 class="menu-subhead" style="margin-top:0;" data-i18n="ord_select_title">選擇品項</h3>
+
+            <div class="order-group-label" data-i18n="ord_cat_courses">套餐搭配（Pairings）</div>
+            <div class="order-item" data-id="pair-a" data-name="Wine Pairing (Seasonal Course)" data-price="980">
+              <div class="order-item-info">
+                <strong>Wine pairing（季節套餐）</strong>
+                <span class="order-item-price">NT$ 980</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="pair-b" data-name="Wine Pairing (Main Course Choice)" data-price="1080">
+              <div class="order-item-info">
+                <strong>Wine pairing（主餐二擇一套餐）</strong>
+                <span class="order-item-price">NT$ 1,080</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="upgrade-filet" data-name="USDA Prime Filet Mignon Upgrade" data-price="450">
+              <div class="order-item-info">
+                <strong>美國PRIME菲力升等（主餐二擇一）</strong>
+                <span class="order-item-price">+ NT$ 450</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+
+            <div class="order-group-label" data-i18n="ord_cat_wine">酒類（Wine &amp; Sparkling）</div>
+            <div class="order-item" data-id="wine-chard" data-name="Bourgogne Chardonnay 2023 (Glass)" data-price="300">
+              <div class="order-item-info">
+                <strong>Bourgogne Chardonnay 2023 (Glass)</strong>
+                <span class="order-item-price">NT$ 300</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="wine-soave" data-name="Soave Monte di Colognola DOC 2023 (Bottle)" data-price="1400">
+              <div class="order-item-info">
+                <strong>Soave Monte di Colognola DOC 2023 (Bottle)</strong>
+                <span class="order-item-price">NT$ 1,400</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="wine-pinot" data-name="Côte de Nuits-Villages Pinot Noir (Bottle)" data-price="1600">
+              <div class="order-item-info">
+                <strong>Côte de Nuits-Villages Pinot Noir (Bottle)</strong>
+                <span class="order-item-price">NT$ 1,600</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="wine-kyoho" data-name="Alter Ego Kyoho Sparkling 2022 (Bottle)" data-price="980">
+              <div class="order-item-info">
+                <strong>Alter Ego Kyoho Sparkling 2022 (Bottle)</strong>
+                <span class="order-item-price">NT$ 980</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+
+            <div class="order-group-label" data-i18n="ord_cat_nonalc">無酒精飲品（Non-Alcohol）</div>
+            <div class="order-item" data-id="na-yuzu" data-name="Kimino Yuzu Sparkling" data-price="250">
+              <div class="order-item-info">
+                <strong>Kimino Yuzu Sparkling</strong>
+                <span class="order-item-price">NT$ 250</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="na-ringo" data-name="Kimino Ringo Sparkling" data-price="250">
+              <div class="order-item-info">
+                <strong>Kimino Ringo Sparkling</strong>
+                <span class="order-item-price">NT$ 250</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+            <div class="order-item" data-id="na-teazy" data-name="Teazy 2 Fomo 龍眼桂花氣泡茶" data-price="700">
+              <div class="order-item-info">
+                <strong>Teazy 2 Fomo 龍眼桂花氣泡茶</strong>
+                <span class="order-item-price">NT$ 700</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm add-order-btn" data-i18n="ord_add">加入</button>
+            </div>
+          </div>
+
+          <!-- Right: Your Orders & Payment Form -->
+          <div class="order-summary-card">
+            <h3 class="menu-subhead" style="margin-top:0;" data-i18n="ord_cart_title">已加入訂單</h3>
+            <div id="order-cart-list" class="order-cart-list">
+              <p class="muted" id="order-empty-msg" data-i18n="ord_empty">尚未加入任何品項。</p>
+            </div>
+
+            <div class="order-total-row">
+              <span data-i18n="ord_total">小計</span>
+              <strong id="order-total">NT$ 0</strong>
+            </div>
+
+            <form id="order-form" class="order-form">
+              <label class="form-label" for="order-name" data-i18n="ord_name_label">姓名</label>
+              <input id="order-name" name="customerName" type="text" class="form-input" required placeholder="王小明 / Name" />
+
+              <label class="form-label" for="order-phone" data-i18n="ord_phone_label">聯絡電話</label>
+              <input id="order-phone" name="customerPhone" type="tel" class="form-input" required placeholder="09xx-xxx-xxx" />
+
+              <label class="form-label" for="order-note" data-i18n="ord_note_label">備註（如過敏或取餐時間）</label>
+              <textarea id="order-note" name="orderNote" class="form-input" rows="2"></textarea>
+
+              <fieldset class="payment-group">
+                <legend class="form-label" data-i18n="ord_pay_title">付款方式</legend>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="cash" checked />
+                  <span data-i18n="ord_pay_cash">現場現金付款（Cash at Restaurant）</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="card" />
+                  <span data-i18n="ord_pay_card">現場刷卡（Card at Restaurant）</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="linepay" />
+                  <span data-i18n="ord_pay_linepay">LINE Pay / 行動支付（待店家確認）</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="transfer" />
+                  <span data-i18n="ord_pay_transfer">銀行轉帳（送出後聯繫店家確認帳號）</span>
+                </label>
+              </fieldset>
+
+              <button type="submit" class="btn order-submit-btn" data-i18n="ord_submit">確認訂單摘要</button>
+              <div id="order-result" class="order-result hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
 
 
 

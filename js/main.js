@@ -118,3 +118,156 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+// Order Cart & Payment Form (ES5 Compatible)
+document.addEventListener("DOMContentLoaded", function () {
+  var cart = {};
+  var cartList = document.getElementById("order-cart-list");
+  var totalEl = document.getElementById("order-total");
+  var form = document.getElementById("order-form");
+  var resultEl = document.getElementById("order-result");
+  var addBtns = document.querySelectorAll(".add-order-btn");
+
+  if (!cartList || !totalEl || !form) return;
+
+  function formatNT(num) {
+    return "NT$ " + String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function renderCart() {
+    var keys = Object.keys(cart);
+    var lang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
+    cartList.innerHTML = "";
+    if (keys.length === 0) {
+      var empty = document.createElement("p");
+      empty.className = "muted";
+      empty.id = "order-empty-msg";
+      empty.textContent = lang === "en" ? "No items added yet." : "尚未加入任何品項。";
+      cartList.appendChild(empty);
+      totalEl.textContent = "NT$ 0";
+      return;
+    }
+
+    var total = 0;
+    for (var i = 0; i < keys.length; i++) {
+      (function (id) {
+        var entry = cart[id];
+        total += entry.price * entry.qty;
+
+        var row = document.createElement("div");
+        row.className = "cart-row";
+
+        var nameSpan = document.createElement("span");
+        nameSpan.textContent = entry.name + " (" + formatNT(entry.price * entry.qty) + ")";
+
+        var qtyWrap = document.createElement("div");
+        qtyWrap.className = "cart-qty-wrap";
+
+        var minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "qty-btn";
+        minus.textContent = "-";
+        minus.addEventListener("click", function () {
+          entry.qty -= 1;
+          if (entry.qty <= 0) delete cart[id];
+          renderCart();
+        });
+
+        var count = document.createElement("span");
+        count.textContent = entry.qty;
+
+        var plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "qty-btn";
+        plus.textContent = "+";
+        plus.addEventListener("click", function () {
+          entry.qty += 1;
+          renderCart();
+        });
+
+        qtyWrap.appendChild(minus);
+        qtyWrap.appendChild(count);
+        qtyWrap.appendChild(plus);
+        row.appendChild(nameSpan);
+        row.appendChild(qtyWrap);
+        cartList.appendChild(row);
+      })(keys[i]);
+    }
+    totalEl.textContent = formatNT(total);
+  }
+
+  for (var i = 0; i < addBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var itemEl = btn.parentNode;
+        var id = itemEl.getAttribute("data-id");
+        var name = itemEl.getAttribute("data-name");
+        var price = parseInt(itemEl.getAttribute("data-price"), 10) || 0;
+        if (!cart[id]) {
+          cart[id] = { name: name, price: price, qty: 1 };
+        } else {
+          cart[id].qty += 1;
+        }
+        renderCart();
+      });
+    })(addBtns[i]);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var lang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
+    var keys = Object.keys(cart);
+    resultEl.classList.remove("hidden");
+
+    if (keys.length === 0) {
+      resultEl.textContent = lang === "en"
+        ? "Please add at least one item before confirming."
+        : "請先加入至少一項品項再確認訂單。";
+      return;
+    }
+
+    var nameInput = document.getElementById("order-name").value;
+    var phoneInput = document.getElementById("order-phone").value;
+    var payRadios = form.elements.paymentMethod;
+    var selectedPay = "cash";
+    for (var j = 0; j < payRadios.length; j++) {
+      if (payRadios[j].checked) {
+        selectedPay = payRadios[j].value;
+        break;
+      }
+    }
+
+    var payLabels = {
+      "zh-Hant": {
+        cash: "現場現金付款",
+        card: "現場刷卡",
+        linepay: "LINE Pay / 行動支付",
+        transfer: "銀行轉帳"
+      },
+      en: {
+        cash: "Cash at Restaurant",
+        card: "Card at Restaurant",
+        linepay: "LINE Pay / Mobile Pay",
+        transfer: "Bank Transfer"
+      }
+    };
+
+    var lines = [];
+    var total = 0;
+    for (var k = 0; k < keys.length; k++) {
+      var it = cart[keys[k]];
+      total += it.price * it.qty;
+      lines.push(it.name + " × " + it.qty);
+    }
+
+    resultEl.textContent = (lang === "en"
+      ? "Order summary ready for " + nameInput + " (" + phoneInput + "): "
+      : "已建立 " + nameInput + "（" + phoneInput + "）的預訂摘要：")
+      + lines.join(", ")
+      + " | " + formatNT(total)
+      + " | " + (payLabels[lang][selectedPay] || selectedPay)
+      + (lang === "en"
+        ? ". Please confirm with the restaurant via Instagram (@restaurant_ka_tainan) or during your visit."
+        : "。請透過 Instagram（@restaurant_ka_tainan）或現場向店家確認。");
+  });
+});
