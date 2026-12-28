@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家KA Restaurant | 台南安平 當代台灣料理</title>
+  <meta name="description" content="家KA Restaurant 位於台南安平，家的溫暖、日常的美味、細膩的款待。當代台灣料理與線上訂位。" />
+  <meta property="og:title" content="家KA Restaurant | Tainan" />
+  <meta property="og:description" content="家的溫暖、日常的美味、細膩的款待 — The warmth of home, shared through everyday dining." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="wordmark">家KA</a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Menu">☰</button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#home" data-i18n="nav_home">首頁</a></li>
+        <li><a href="#philosophy" data-i18n="nav_philosophy">品牌理念</a></li>
+        <li><a href="#menu" data-i18n="nav_menu">菜單</a></li>
+        <li><a href="#gallery" data-i18n="nav_gallery">餐廳環境</a></li>
+        <li><a href="#reservations" data-i18n="nav_reserve">線上訂位</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">聯絡我們</a></li>
+        <li><button id="lang-toggle" class="lang-btn" type="button">EN</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="hero-sub" data-i18n="hero_sub">台南安平 · 當代台灣料理</div>
+        <h1 data-i18n="hero_title">家的溫暖，餐桌上的美好日常。</h1>
+        <p data-i18n="hero_desc">家的溫暖、日常的美味、細膩的款待。</p>
+        <a class="btn" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta">立即訂位</a>
+      </div>
+    </section>
+
+    <section id="philosophy" class="section">
+      <div class="container split-grid">
+        <img class="split-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="家KA Restaurant Interior" />
+        <div>
+          <span class="section-label" data-i18n="phil_label">OUR PHILOSOPHY</span>
+          <h2 class="section-title" data-i18n="phil_title">品牌理念</h2>
+          <blockquote class="philosophy-quote" data-i18n="phil_quote">「家的溫暖、日常的美味、細膩的款待」</blockquote>
+          <p class="muted" data-i18n="phil_p1">家KA 坐落於台南安平，我們以當代台灣料理的視角，重新詮釋日常餐桌上的熟悉風味。</p>
+          <br />
+          <p class="muted" data-i18n="phil_p2">從空間氛圍到每一道料理的呈現，我們希望帶給每位賓客如同回家般的放鬆與細緻的款待體驗。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section section-alt">
+      <div class="container">
+        <span class="section-label" data-i18n="menu_label">MENU</span>
+        <h2 class="section-title" data-i18n="menu_title">餐點菜單</h2>
+        <div class="menu-notice" data-i18n="menu_notice">目前為菜單排版預留位置（Placeholder），實際菜色與新台幣價格請由店家更新。</div>
+
+        <div class="menu-tabs">
+          <button class="tab-btn active" data-filter="all" data-i18n="tab_all">全部</button>
+          <button class="tab-btn" data-filter="starter" data-i18n="tab_starter">前菜</button>
+          <button class="tab-btn" data-filter="main" data-i18n="tab_main">主餐</button>
+          <button class="tab-btn" data-filter="drink" data-i18n="tab_drink">飲品</button>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-item" data-category="starter">
+            <div>
+              <h3 data-i18n="dish1_name">季節前菜（範例佔位）</h3>
+              <p data-i18n="dish1_desc">請替換為實際當季前菜名稱與食材說明。</p>
+            </div>
+            <span class="menu-price">NT$ —</span>
+          </div>
+          <div class="menu-item" data-category="main">
+            <div>
+              <h3 data-i18n="dish2_name">主廚推薦主餐（範例佔位）</h3>
+              <p data-i18n="dish2_desc">請替換為實際主餐名稱與烹調方式說明。</p>
+            </div>
+            <span class="menu-price">NT$ —</span>
+          </div>
+          <div class="menu-item" data-category="starter">
+            <div>
+              <h3 data-i18n="dish3_name">經典風味小點（範例佔位）</h3>
+              <p data-i18n="dish3_desc">請替換為實際小點或配菜說明。</p>
+            </div>
+            <span class="menu-price">NT$ —</span>
+          </div>
+          <div class="menu-item" data-category="drink">
+            <div>
+              <h3 data-i18n="dish4_name">精選茶飲（範例佔位）</h3>
+              <p data-i18n="dish4_desc">請替換為實際茶飲或無酒精特調說明。</p>
+            </div>
+            <span class="menu-price">NT$ —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <span class="section-label" data-i18n="gal_label">GALLERY</span>
+        <h2 class="section-title" data-i18n="gal_title">餐廳環境與料理</h2>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Featured Dish" />
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Dining Presentation" />
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Restaurant Atmosphere" />
+        </div>
+      </div>
+    </section>
+
+    <section id="reservations" class="section section-alt">
+      <div class="container reserve-box">
+        <span class="section-label" data-i18n="res_label">RESERVATIONS</span>
+        <h2 class="section-title" data-i18n="res_title">線上訂位</h2>
+        <p class="muted" data-i18n="res_desc">誠摯邀請您透過官方 Inline 系統預約用餐席次。實際開放時段與訂位規則以 Inline 頁面顯示為準。</p>
+        <div class="reserve-actions">
+          <a class="btn" href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="res_btn">前往 Inline 線上訂位</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container split-grid">
+        <div>
+          <span class="section-label" data-i18n="loc_label">LOCATION & CONTACT</span>
+          <h2 class="section-title" data-i18n="loc_title">餐廳位置與聯絡我們</h2>
+          <ul class="contact-list">
+            <li><strong data-i18n="loc_addr_label">地址</strong>：<span data-i18n="loc_addr">安平區慶平路206號，台南市 70845，台灣</span></li>
+            <li><strong data-i18n="loc_ig_label">Instagram</strong>：<a href="https://www.instagram.com/restaurant_ka_tainan/" target="_blank" rel="noopener noreferrer">@restaurant_ka_tainan</a></li>
+          </ul>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%89%E5%B9%B3%E5%8D%80%E6%85%B6%E5%B9%B3%E8%B7%AF206%E8%99%9F%E5%8F%B0%E5%8D%97%E5%B8%82" target="_blank" rel="noopener noreferrer" data-i18n="loc_dir">Google 地圖導航</a>
+        </div>
+        <iframe
+          class="map-frame"
+          title="家KA Restaurant Location"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=安平區慶平路206號,台南市70845,台灣&output=embed">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="footer-wordmark">家KA</span>
+      <p data-i18n="footer_note">台南安平 · 當代台灣料理</p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/restaurant_ka_tainan/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://inline.app/booking/-OhD17fD3hznL-O-AvVc:inline-live-4/-OhD17lAjDjBhtpm0Gyr" target="_blank" rel="noopener noreferrer" data-i18n="nav_reserve">線上訂位</a>
+      </div>
+      <p style="opacity:.65; margin-top:1rem;">© 家KA Restaurant</p>
+    </div>
+  </footer>
+
+  <script src="js/language.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
