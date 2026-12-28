@@ -9,17 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Menu category filter
+  // Menu tab panel switcher
   const tabBtns = document.querySelectorAll(".tab-btn");
-  const items = document.querySelectorAll(".menu-item");
+  const panels = document.querySelectorAll(".menu-panel");
   tabBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       tabBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      const cat = btn.getAttribute("data-filter");
-      items.forEach((item) => {
-        const match = cat === "all" || item.getAttribute("data-category") === cat;
-        item.classList.toggle("hidden", !match);
+      const target = btn.getAttribute("data-filter");
+      panels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.getAttribute("data-panel") !== target);
       });
     });
   });

@@ -53,48 +53,212 @@
         </div>
       </div>
     </section>
-
     <section id="menu" class="section section-alt">
       <div class="container">
         <span class="section-label" data-i18n="menu_label">MENU</span>
         <h2 class="section-title" data-i18n="menu_title">餐點菜單</h2>
-        <div class="menu-notice" data-i18n="menu_notice">目前為菜單排版預留位置（Placeholder），實際菜色與新台幣價格請由店家更新。</div>
-
-        <div class="menu-tabs">
-          <button class="tab-btn active" data-filter="all" data-i18n="tab_all">全部</button>
-          <button class="tab-btn" data-filter="starter" data-i18n="tab_starter">前菜</button>
-          <button class="tab-btn" data-filter="main" data-i18n="tab_main">主餐</button>
-          <button class="tab-btn" data-filter="drink" data-i18n="tab_drink">飲品</button>
+        <div class="menu-notice" data-i18n="menu_notice">
+          套餐與酒水品項依現場季節調整，實際供應與最終價格請以餐廳現場或官方公告為準。
         </div>
 
-        <div class="menu-grid">
-          <div class="menu-item" data-category="starter">
-            <div>
-              <h3 data-i18n="dish1_name">季節前菜（範例佔位）</h3>
-              <p data-i18n="dish1_desc">請替換為實際當季前菜名稱與食材說明。</p>
+        <div class="menu-tabs">
+          <button class="tab-btn active" data-filter="course-a" data-i18n="tab_course_a">季節套餐</button>
+          <button class="tab-btn" data-filter="course-b" data-i18n="tab_course_b">主餐二擇一套餐</button>
+          <button class="tab-btn" data-filter="drinks" data-i18n="tab_drinks">酒水飲品</button>
+        </div>
+
+        <!-- Tasting Menu A -->
+        <div class="menu-panel" data-panel="course-a">
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>腐皮／白對蝦／辣根</h3>
+                <p>Tofu skin / White shrimp / Horseradish</p>
+              </div>
             </div>
-            <span class="menu-price">NT$ —</span>
+            <div class="menu-item">
+              <div>
+                <h3>牛肉／嫩薑／辣椒</h3>
+                <p>Flat Iron / Ginger / Chili</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>黃鱔／麵糰子／烏醋</h3>
+                <p>Swamp eel / Gnocchi / Black vinegar</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>小卷／干貝／大頭菜</h3>
+                <p>Squid / Scallop / Kohlrabi</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>火燒蝦／台南16號／雲林蒜頭</h3>
+                <p>Shrimp / Koshihikari / Garlic</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>香腸熟肉</h3>
+                <p>Pâté</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>玉米／布里歐／培根</h3>
+                <p>Corn / Brioche / Bacon</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>茶點</h3>
+                <p>Petit Four</p>
+              </div>
+            </div>
           </div>
-          <div class="menu-item" data-category="main">
-            <div>
-              <h3 data-i18n="dish2_name">主廚推薦主餐（範例佔位）</h3>
-              <p data-i18n="dish2_desc">請替換為實際主餐名稱與烹調方式說明。</p>
-            </div>
-            <span class="menu-price">NT$ —</span>
+          <div class="menu-pairing">
+            <span>Wine pairing</span>
+            <span class="menu-price">NT$ 980</span>
           </div>
-          <div class="menu-item" data-category="starter">
-            <div>
-              <h3 data-i18n="dish3_name">經典風味小點（範例佔位）</h3>
-              <p data-i18n="dish3_desc">請替換為實際小點或配菜說明。</p>
+        </div>
+
+        <!-- Tasting Menu B -->
+        <div class="menu-panel hidden" data-panel="course-b">
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>小蕃茄／柴魚／茗荷</h3>
+                <p>Cherry Tomato / Bonito Flakes / Myoga</p>
+              </div>
             </div>
-            <span class="menu-price">NT$ —</span>
+            <div class="menu-item">
+              <div>
+                <h3>鮮蚵／韭菜／發酵辣椒</h3>
+                <p>Oyster / Garlic Chives / Fermented Chili</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>關廟麵／芝麻／白醋</h3>
+                <p>Guanmiao Noodles / Sesame / Mayonnaise</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>在來米／鮑魚／冬菇</h3>
+                <p>Zailai Rice / Abalone / Mushroom</p>
+              </div>
+            </div>
           </div>
-          <div class="menu-item" data-category="drink">
-            <div>
-              <h3 data-i18n="dish4_name">精選茶飲（範例佔位）</h3>
-              <p data-i18n="dish4_desc">請替換為實際茶飲或無酒精特調說明。</p>
+
+          <h3 class="menu-subhead">主餐二擇一 · Main Course</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>宜蘭櫻桃鴨／當歸／枸杞</h3>
+                <p>Duck Breast / Chinese Angelica / Goji</p>
+              </div>
             </div>
-            <span class="menu-price">NT$ —</span>
+            <div class="menu-item">
+              <div>
+                <h3>美國PRIME菲力／空心菜／肉汁</h3>
+                <p>USDA Prime Filet Mignon / Water Spinach / Gravy</p>
+              </div>
+              <span class="menu-price">+ NT$ 450</span>
+            </div>
+          </div>
+
+          <div class="menu-grid" style="margin-top: 2rem;">
+            <div class="menu-item">
+              <div>
+                <h3>台南16號／雲林蒜頭／屏東鰻魚</h3>
+                <p>Koshihikari / Garlic / Eel</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>杏仁／杏仁／杏仁</h3>
+                <p>Almond / Almond / Almond</p>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>茶點</h3>
+                <p>Mignardise</p>
+              </div>
+            </div>
+          </div>
+          <div class="menu-pairing">
+            <span>Wine pairing</span>
+            <span class="menu-price">NT$ 1,080</span>
+          </div>
+        </div>
+
+        <!-- Drinks & Wine -->
+        <div class="menu-panel hidden" data-panel="drinks">
+          <h3 class="menu-subhead">Whites</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>Bourgogne Chardonnay 2023</h3>
+                <p>Burgundy | France (Glass)</p>
+              </div>
+              <span class="menu-price">NT$ 300</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>Soave Monte di Colognola DOC 2023</h3>
+                <p>Veneto | Italy (Bottle)</p>
+              </div>
+              <span class="menu-price">NT$ 1,400</span>
+            </div>
+          </div>
+
+          <h3 class="menu-subhead">Red</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>Côte de Nuits-Villages Pinot Noir</h3>
+                <p>Burgundy | France (Bottle)</p>
+              </div>
+              <span class="menu-price">NT$ 1,600</span>
+            </div>
+          </div>
+
+          <h3 class="menu-subhead">Sparkling</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>Alter Ego Kyoho Sparkling 2022</h3>
+                <p>Changhua | Taiwan (Bottle)</p>
+              </div>
+              <span class="menu-price">NT$ 980</span>
+            </div>
+          </div>
+
+          <h3 class="menu-subhead">Non-Alcohol</h3>
+          <div class="menu-grid">
+            <div class="menu-item">
+              <div>
+                <h3>Kimino Yuzu Sparkling</h3>
+              </div>
+              <span class="menu-price">NT$ 250</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>Kimino Ringo Sparkling</h3>
+              </div>
+              <span class="menu-price">NT$ 250</span>
+            </div>
+            <div class="menu-item">
+              <div>
+                <h3>Teazy 2 Fomo 龍眼桂花氣泡茶</h3>
+              </div>
+              <span class="menu-price">NT$ 700</span>
+            </div>
           </div>
         </div>
       </div>
