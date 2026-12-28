@@ -324,3 +324,45 @@ document.addEventListener("DOMContentLoaded", function () {
     window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 });
+
+// Breadcrumb updater (ES5 Compatible, syncs with scroll & language toggle)
+document.addEventListener("DOMContentLoaded", function () {
+  var bcCurrent = document.getElementById("bc-current");
+  if (!bcCurrent) return;
+
+  var sectionMap = [
+    { id: "home", key: "nav_home" },
+    { id: "philosophy", key: "nav_philosophy" },
+    { id: "menu", key: "nav_menu" },
+    { id: "gallery", key: "nav_gallery" },
+    { id: "reviews", key: "rev_title" },
+    { id: "order", key: "nav_order" },
+    { id: "reservations", key: "nav_reserve" },
+    { id: "contact", key: "nav_contact" }
+  ];
+
+  function updateBreadcrumb() {
+    var scrollPos = (window.pageYOffset || document.documentElement.scrollTop || 0) + 140;
+    var activeKey = "nav_home";
+    for (var i = 0; i < sectionMap.length; i++) {
+      var el = document.getElementById(sectionMap[i].id);
+      if (el && el.offsetTop <= scrollPos) {
+        activeKey = sectionMap[i].key;
+      }
+    }
+    var lang = document.documentElement.lang === "en" ? "en" : "zh-Hant";
+    bcCurrent.setAttribute("data-i18n", activeKey);
+    if (typeof translations !== "undefined" && translations[lang] && translations[lang][activeKey]) {
+      bcCurrent.textContent = translations[lang][activeKey];
+    }
+  }
+
+  updateBreadcrumb();
+  window.addEventListener("scroll", updateBreadcrumb);
+  var langBtn = document.getElementById("lang-toggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      window.setTimeout(updateBreadcrumb, 0);
+    });
+  }
+});

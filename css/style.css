@@ -717,3 +717,39 @@ html, body {
 .contact-hours p {
   margin: 0.15rem 0;
 }
+
+/* Breadcrumbs (visible at 850px and up) */
+.breadcrumbs {
+  display: none;
+  background-color: #EFECE6;
+  border-bottom: 1px solid #DED8CE;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #6B5842;
+  padding: 0.55rem 0;
+  margin-top: 64px; /* Matches fixed header height */
+}
+.breadcrumbs a {
+  color: #6B5842;
+  text-decoration: none;
+}
+.breadcrumbs a:hover {
+  color: #2C2A27;
+  text-decoration: underline;
+}
+.bc-sep {
+  margin: 0 0.5rem;
+  color: #A89A89;
+}
+#bc-current {
+  color: #2C2A27;
+}
+
+@media only screen and (min-width: 850px) {
+  .breadcrumbs {
+    display: block;
+  }
+  .hero {
+    margin-top: 0; /* Avoid double gap below breadcrumbs */
+  }
+}
