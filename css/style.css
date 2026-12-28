@@ -353,3 +353,138 @@ footer {
 .nav-links li:first-child {
   margin-left: 0;
 }
+
+/* Mobile-Device Width Conditioning */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Tablets & Narrow Windows (<= 900px) */
+@media only screen and (max-width: 900px) {
+  .container {
+    width: 92%;
+  }
+  .nav-links li {
+    margin-left: 0;
+  }
+  .nav-links a {
+    font-size: 0.95rem;
+    padding: 0.3rem 0;
+  }
+  .map-frame {
+    height: 300px;
+  }
+  footer {
+    padding-bottom: 5.2rem; /* Clears floating mobile reserve button */
+  }
+}
+
+/* Standard Mobile Devices (<= 640px) */
+@media only screen and (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+  .section {
+    padding: 3.5rem 0;
+  }
+  .hero {
+    min-height: 78vh;
+    margin-top: 58px;
+  }
+  .hero-content {
+    padding: 1.5rem 1rem;
+  }
+  .hero h1 {
+    font-size: 1.9rem;
+    line-height: 1.4;
+  }
+  .hero p {
+    font-size: 0.95rem;
+  }
+  .section-title {
+    font-size: 1.65rem;
+  }
+  .philosophy-quote {
+    font-size: 1.1rem;
+  }
+  .menu-tabs {
+    gap: 0.65rem;
+  }
+  .tab-btn {
+    font-size: 0.86rem;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  .menu-item {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .reviews-grid {
+    margin: -0.6rem;
+  }
+  .review-card {
+    -webkit-flex: 1 1 100%;
+    flex: 1 1 100%;
+    margin: 0.6rem;
+    padding: 1.35rem;
+  }
+  .reserve-actions .btn,
+  .reserve-box .btn {
+    width: 100%;
+    text-align: center;
+  }
+  .lightbox {
+    padding: 1rem;
+  }
+  .lb-prev {
+    left: 0.35rem;
+    font-size: 2rem;
+  }
+  .lb-next {
+    right: 0.35rem;
+    font-size: 2rem;
+  }
+  .lb-close {
+    top: 0.6rem;
+    right: 0.8rem;
+  }
+}
+
+/* Small & Legacy Phones (<= 420px) */
+@media only screen and (max-width: 420px) {
+  html {
+    font-size: 14px;
+  }
+  .container {
+    width: 94%;
+  }
+  .wordmark {
+    font-size: 1.25rem;
+  }
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+  .btn {
+    padding: 0.65rem 1.35rem;
+    font-size: 0.84rem;
+  }
+  .menu-pairing {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .mobile-float-cta {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.6rem 1.15rem;
+  }
+  .map-frame {
+    height: 250px;
+  }
+}
